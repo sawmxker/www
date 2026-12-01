@@ -1,4 +1,618 @@
-<h1>WRITING INDEX PAGE</h1>
-<a href="articles/rev-weikav.html">Weikav Lucky65 V3 — обзор</a>
-<br>
-<a href="../index.html">GO BACK</a>
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gaoren://writing</title>
+  <link rel="icon" type="image/png" href="../assets/icons/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection {
+      background-color: #ad7bad;
+      color: #000;
+    }
+
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #43678c;
+      text-decoration: none;
+    }
+
+    /* top bar */
+    .page-header {
+      width: 100%;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header a {
+      text-decoration: none;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .page-header a:hover {
+      opacity: 0.7;
+      color: #fff;
+    }
+
+    /* full-width table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .writing-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .writing-table th,
+    .writing-table td {
+      padding: 6px 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      text-align: left;
+      vertical-align: middle;
+      font-weight: 400;
+    }
+
+    .writing-table th:first-child,
+    .writing-table td:first-child {
+      border-left: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .writing-table th {
+      color: #e0e0e0;
+      font-size: 0.8rem;
+      background-color: #000;
+      user-select: none;
+    }
+
+    /* table — column proportions: №, title, format, updated, date */
+    .col-number {
+      width: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-title {
+      width: auto;
+    }
+
+    .col-format {
+      width: 96px;
+    }
+
+    .col-updated {
+      width: 120px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-written {
+      width: 120px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* interactive data rows */
+    .entry-row {
+      cursor: pointer;
+      transition: background-color .75s ease;
+    }
+
+    .entry-row:hover {
+      background-color: #43678c;
+    }
+
+    .entry-row.is-open {
+      background-color: #43678c;
+      color: #fff;
+    }
+
+    .entry-row.is-open td {
+      border-bottom-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .cell-muted {
+      color: #e0e0e0;
+    }
+
+    .entry-row.is-open .cell-muted {
+      color: #fff;
+    }
+
+    /* inline accordion detail row, drawer */
+    .detail-row {
+      display: none;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .detail-row.is-open {
+      display: table-row;
+    }
+
+    .detail-row > td {
+      padding: 0;
+      border-left: 2px solid #43678c;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      width: 100%;
+    }
+
+    .detail-grid.media-heavy {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-grid.no-image {
+      grid-template-columns: 1fr;
+    }
+
+    .detail-caption {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1em;
+      color: #111;
+      min-width: 0;
+    }
+
+    .detail-caption p {
+      max-width: 100%;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .entry-caption {
+      white-space: pre-line;
+    }
+
+    .detail-link {
+      align-self: flex-start;
+      color: #000;
+      text-decoration-line: underline;
+      text-decoration-style: solid;
+      text-decoration-color: rgba(69, 69, 69, 0.45);
+      text-underline-offset: 2px;
+      font-size: inherit;
+      transition: color 0.12s ease, text-decoration-color 0.12s ease;
+    }
+
+    .detail-link:hover {
+      color: #ad7bad;
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: currentColor;
+      /*text-decoration-color: rgba(69, 69, 69, 0.45);*/
+
+    }
+
+    .detail-media {
+      padding: 14px 16px;
+      border-left: 2px solid #000;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .detail-media figure {
+      margin: 0;
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .detail-media figure:nth-of-type(3n + 2) {
+      margin-top: 18px;
+    }
+
+    .detail-media figure:nth-of-type(3n + 3) {
+      margin-top: 8px;
+    }
+
+    .detail-media img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 320px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: sepia(0%);
+      transition: filter 1.75s ease;
+    }
+
+    .detail-media img:hover {
+      filter: sepia(75%);
+    }
+
+    .detail-media span {
+      flex-basis: 100%;
+      font-size: 0.75rem;
+      color: #555;
+      overflow-wrap: anywhere;
+    }
+
+    /* footer style */
+    .page-bottom {
+      margin-top: 96px;
+      padding-bottom: 64px;
+    }
+
+    .page-footer {
+      width: min(570px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+    }
+
+    .page-footer span:first-child { justify-self: start; }
+    .page-footer span:last-child { justify-self: end; }
+
+    .page-bottom-img {
+      width: 64px;
+      height: auto;
+      filter: brightness(0) invert(1);
+      justify-self: center;
+    }
+
+    @media (max-width: 768px) {
+      .writing-table {
+        table-layout: auto;
+      }
+
+      .col-number {
+        width: 54px;
+      }
+
+      .col-format,
+      .col-updated,
+      .col-written {
+        width: auto;
+        white-space: nowrap;
+      }
+
+      .detail-grid,
+      .detail-grid.media-heavy {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-media {
+        border-left: none;
+        border-top: 2px solid #000;
+      }
+
+      .detail-media img {
+        max-height: 320px;
+      }
+
+      .page-bottom {
+        padding-top: 96px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="page-header">
+    <a href="../index.html">gaoren://writing</a>
+  </header>
+
+  <!-- full-width writing table, all cols -->
+  <main class="table-wrap">
+    <table class="writing-table" aria-label="writing index">
+      <thead>
+        <tr>
+          <th class="col-number">№</th>
+          <th class="col-title">title</th>
+          <th class="col-format">format</th>
+          <th class="col-updated">updated</th>
+          <th class="col-written">date</th>
+        </tr>
+      </thead>
+      <tbody id="writing-tbody">
+        <!-- rendered by vanilla JS -->
+      </tbody>
+    </table>
+  </main>
+<!-- footer -->
+  <div class="page-bottom">
+      <footer class="page-footer">
+          <span>© 2026 gaoren://, sawmxker</span>
+          <img class="page-bottom-img" src="../assets/icons/dog.png" alt="dog">
+          <span>Writing pages</span>
+      </footer>
+  </div>
+
+  <script>
+    const ENTRIES = [
+      // {
+      //   number: '014',
+      //   title: 'on high-density interfaces and tabular clarity',
+      //   format: 'essay',
+      //   updated: '2026-11-24',
+      //   dateWritten: '2026-11-18',
+      //   href: 'entries/014-high-density-interfaces.html',
+      //   caption: 'an examination of swiss editorial grids, industrial control panels, and early terminal directories. why dense tabular hierarchies outperform card-based layouts when scanning personal archives.',
+      //   images: [
+      //       '../assets/images/9033ddde99096be18d3759926b829e26.jpg',
+      //       '../assets/images/phlpshps.webp',
+      //       '../assets/photos/IMG_4589.jpg',
+      //   ],
+      //   imageCaption: 'fig 01.4 — concrete grid & shadow study'
+      // },
+      // {
+      //   number: '013',
+      //   title: 'deterministic state machines in small local-first tools',
+      //   format: 'note',
+      //   updated: '2026-10-09',
+      //   dateWritten: '2026-10-04',
+      //   href: 'entries/013-deterministic-state-machines.html',
+      //   caption: 'notes on eliminating transient ui bugs by modeling application state as an explicit transition table rather than implicit boolean flags across asynchronous event handlers.',
+      //   image: null,
+      // },
+      // {
+      //   number: '012',
+      //   title: 'concrete acoustics: field recordings from brutalist infrastructure',
+      //   format: 'monograph',
+      //   updated: '2026-09-02',
+      //   dateWritten: '2026-08-29',
+      //   href: 'entries/012-concrete-acoustics.html',
+      //   caption: 'acoustic impulse measurements captured inside decommissioned hydroelectric spillways and subterranean pedestrian underpasses across northern europe.',
+      //   image: null,
+      // },
+      // {
+      //   number: '011',
+      //   title: 'crt phosphors, scanlines, and obsolete physical media',
+      //   format: 'essay',
+      //   updated: '2026-07-15',
+      //   dateWritten: '2026-07-12',
+      //   href: 'entries/011-crt-phosphors.html',
+      //   caption: 'notes on collecting consumer trinitron monitors, vhs decks, and printed manuals—and how physical constraints shape software longevity.',
+      //   image: null,
+      // },
+      // {
+      //   number: '010',
+      //   title: 'zero-dependency web artifacts & long-term durability',
+      //   format: 'spec',
+      //   updated: '2026-06-01',
+      //   dateWritten: '2026-05-21',
+      //   href: 'entries/010-zero-dependency-artifacts.html',
+      //   caption: 'building plain html, css, and javascript pages without frameworks, bundlers, or build pipelines so that documents remain readable decades later.',
+      //   image: null,
+      // },
+      // {
+      //   number: '009',
+      //   title: 'notes on unix pipes and small single-purpose utilities',
+      //   format: 'note',
+      //   updated: '2026-04-04',
+      //   dateWritten: '2026-03-30',
+      //   href: 'entries/009-unix-pipes.html',
+      //   caption: 'reflections from studying linux internals and writing small text-processing tools in c and shell scripts.',
+      //   image: null,
+      // },
+      // {
+      //   number: '008',
+      //   title: 'memory-mapped index structures for instant client-side lookup',
+      //   format: 'essay',
+      //   updated: '2026-01-28',
+      //   dateWritten: '2026-01-19',
+      //   href: 'entries/008-memory-mapped-indices.html',
+      //   caption: 'constructing compact prefix arrays under 40kb for personal corpora, enabling immediate filtering without external search servers.',
+      //   image: null,
+      // },
+      // {
+      //   number: '007',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      // {
+      //   number: '006',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      // {
+      //   number: '005',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      // {
+      //   number: '004',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      // {
+      //   number: '003',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      {
+        number: '001',
+        title: 'my experience using weikav lucky65 v3',
+        format: 'experience',
+        updated: '2026-11-14',
+        dateWritten: '2026-11-14',
+        href: 'articles/rev-weikav.html',
+        caption: 'In this article, I share my personal experience using a new custom keyboard based on the Weikav Lucky65 v3, equipped with silent linear Haimu Heartbeat switches.\n\nI describe my impressions of the device—covering everything from build quality and design to the typing feel, acoustics, and overall usability in day-to-day life.\n\nMy primary focus is on the less obvious details—the nuances that truly define the "user experience." I am by no means an expert on mechanical keyboards, let alone custom ones; this is my first custom build and only my second mechanical keyboard ever. I discuss the construction features, connectivity options, and customization possibilities. Rather than just listing dry technical specifications, I want to share what it’s actually like to use this keyboard and how its design choices shape the daily experience—highlighting what works well and what, in my view, could be improved.',
+        images: [
+            '../assets/photos/IMG_4712.jpeg',
+            '../assets/photos/IMG_4713.jpeg',
+            '../assets/photos/IMG_4718 Large.jpeg',
+        ],
+      },
+      // {
+      //   number: '001',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // },
+      // {
+      //   number: '000',
+      //   title: 'against decorative motion in archival reading spaces',
+      //   format: 'note',
+      //   updated: '2025-11-12',
+      //   dateWritten: '2025-11-08',
+      //   href: 'entries/007-against-decorative-motion.html',
+      //   caption: 'why spring physics and elastic overshoot undermine editorial authority, and why direct state transitions keep focus on the text.',
+      //   image: null,
+      // }
+    ];
+
+    let openNumber = null;
+    const tbody = document.getElementById('writing-tbody');
+
+    function renderTable() {
+      tbody.innerHTML = '';
+
+      ENTRIES.forEach((entry) => {
+        const isOpen = openNumber === entry.number;
+        const images = Array.isArray(entry.images)
+          ? entry.images.filter(Boolean)
+          : (entry.image ? [entry.image] : []);
+        const hasImage = images.length > 0;
+        const mediaHeavy = images.length > 3;
+
+        // Main compact row
+        const tr = document.createElement('tr');
+        tr.className = 'entry-row' + (isOpen ? ' is-open' : '');
+        tr.setAttribute('tabindex', '0');
+        tr.setAttribute('role', 'button');
+        tr.setAttribute('aria-expanded', String(isOpen));
+
+        tr.innerHTML = `
+          <td class="col-number">${entry.number}</td>
+          <td class="col-title">${entry.title}</td>
+          <td class="col-format cell-muted">${entry.format}</td>
+          <td class="col-updated cell-muted">${entry.updated}</td>
+          <td class="col-written cell-muted">${entry.dateWritten}</td>
+        `;
+
+        // Inline expandable row
+        const detailTr = document.createElement('tr');
+        detailTr.className = 'detail-row' + (isOpen ? ' is-open' : '');
+
+        const detailTd = document.createElement('td');
+        detailTd.colSpan = 5;
+
+        const mediaHtml = hasImage
+          ? `
+            <div class="detail-media">
+              ${images.map((src, index) => `
+                <figure>
+                  <img
+                    src="${src}"
+                    alt="${entry.imageCaption || entry.title}${images.length > 1 ? ` ${index + 1}` : ''}"
+                    loading="lazy"
+                    onerror="this.closest('figure').remove(); const m=this.closest('.detail-media'); if(m && !m.querySelector('img')) { m.remove(); this.closest('.detail-grid')?.classList.add('no-image'); this.closest('.detail-grid')?.classList.remove('media-heavy'); }"
+                  >
+                </figure>
+              `).join('')}
+              ${entry.imageCaption ? `<span>${entry.imageCaption}</span>` : ''}
+            </div>
+          `
+          : '';
+
+        detailTd.innerHTML = `
+          <div class="detail-grid ${hasImage ? '' : 'no-image'} ${mediaHeavy ? 'media-heavy' : ''}">
+            <div class="detail-caption">
+              <p class="entry-caption">${entry.caption}</p>
+              <a class="detail-link" href="${entry.href}">open entry</a>
+            </div>
+            ${mediaHtml}
+          </div>
+        `;
+
+        detailTr.appendChild(detailTd);
+
+        // single-open toggle handler
+        const toggleRow = () => {
+          openNumber = openNumber === entry.number ? null : entry.number;
+          renderTable();
+        };
+
+        tr.addEventListener('click', toggleRow);
+        tr.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRow();
+          }
+        });
+
+        tbody.appendChild(tr);
+        tbody.appendChild(detailTr);
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
