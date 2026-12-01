@@ -297,18 +297,32 @@
 
     @media (max-width: 768px) {
       .writing-table {
-        table-layout: auto;
+        table-layout: fixed;
       }
 
-      .col-number {
-        width: 54px;
+      .writing-table th,
+      .writing-table td {
+        padding: 6px 8px;
       }
 
       .col-format,
-      .col-updated,
+      .col-updated {
+        display: none;
+      }
+
+      .col-number {
+        width: 42px;
+      }
+
+      .col-title,
       .col-written {
-        width: auto;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .col-written {
+        width: 92px;
       }
 
       .detail-grid,
@@ -500,9 +514,9 @@
         href: 'articles/rev-weikav.html',
         caption: 'In this article, I share my personal experience using a new custom keyboard based on the Weikav Lucky65 v3, equipped with silent linear Haimu Heartbeat switches.\n\nI describe my impressions of the device—covering everything from build quality and design to the typing feel, acoustics, and overall usability in day-to-day life.\n\nMy primary focus is on the less obvious details—the nuances that truly define the "user experience." I am by no means an expert on mechanical keyboards, let alone custom ones; this is my first custom build and only my second mechanical keyboard ever. I discuss the construction features, connectivity options, and customization possibilities. Rather than just listing dry technical specifications, I want to share what it’s actually like to use this keyboard and how its design choices shape the daily experience—highlighting what works well and what, in my view, could be improved.',
         images: [
-            '../assets/photos/IMG_4712.jpeg',
-            '../assets/photos/IMG_4713.jpeg',
-            '../assets/photos/IMG_4718 Large.jpeg',
+            '../assets/photos/IMG_4712.webp',
+            '../assets/photos/IMG_4713.webp',
+            '../assets/photos/IMG_4718.webp',
         ],
       },
       // {
@@ -529,6 +543,7 @@
 
     let openNumber = null;
     const tbody = document.getElementById('writing-tbody');
+    const compactQuery = window.matchMedia('(max-width: 768px)');
 
     function renderTable() {
       tbody.innerHTML = '';
@@ -540,6 +555,9 @@
           : (entry.image ? [entry.image] : []);
         const hasImage = images.length > 0;
         const mediaHeavy = images.length > 3;
+        const writtenDate = compactQuery.matches
+          ? entry.dateWritten.slice(2)
+          : entry.dateWritten;
 
         // Main compact row
         const tr = document.createElement('tr');
@@ -553,7 +571,7 @@
           <td class="col-title">${entry.title}</td>
           <td class="col-format cell-muted">${entry.format}</td>
           <td class="col-updated cell-muted">${entry.updated}</td>
-          <td class="col-written cell-muted">${entry.dateWritten}</td>
+          <td class="col-written cell-muted">${writtenDate}</td>
         `;
 
         // Inline expandable row
@@ -561,7 +579,7 @@
         detailTr.className = 'detail-row' + (isOpen ? ' is-open' : '');
 
         const detailTd = document.createElement('td');
-        detailTd.colSpan = 5;
+        detailTd.colSpan = compactQuery.matches ? 3 : 5;
 
         const mediaHtml = hasImage
           ? `
@@ -613,6 +631,7 @@
     }
 
     renderTable();
+    compactQuery.addEventListener('change', renderTable);
   </script>
 </body>
 </html>
