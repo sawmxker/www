@@ -239,6 +239,62 @@
       overflow-wrap: anywhere;
     }
 
+    /* photos as polaroid prints */
+    .polaroid {
+      margin: 30px 0;
+      padding: 11px 11px 0;
+      background: #fcfbf4;
+      box-shadow:
+        0 1px 2px rgba(12, 12, 12, 0.16),
+        0 14px 26px rgba(12, 12, 12, 0.16);
+      transform: rotate(var(--photo-tilt, -1.2deg));
+    }
+
+    .polaroid .review-image {
+      display: block;
+      box-shadow: none;
+    }
+
+    /* thick polaroid bottom with pen handwriting */
+    .polaroid figcaption {
+      min-height: 78px;
+      margin: 0;
+      padding: 12px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .polaroid-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: 0.3px;
+      color: #0c0c0c;
+      transform: rotate(-1.2deg);
+    }
+
+    .polaroid-source {
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--hand);
+    }
+
+    /* keep the classic thick bottom even when there is no caption */
+    .polaroid:not(:has(figcaption)) {
+      padding-bottom: 54px;
+    }
+
+    /* photo under the title, still on the cover note */
+    .cover-photo {
+      margin: 28px 0 4px;
+    }
+
     .back {
       margin-top: 56px;
       padding: 20px 26px;
@@ -314,6 +370,25 @@
         transform: none;
       }
 
+      .polaroid {
+        padding: 9px 9px 0;
+        margin: 22px 0;
+        transform: none;
+      }
+
+      .polaroid:not(:has(figcaption)) {
+        padding-bottom: 46px;
+      }
+
+      .polaroid figcaption {
+        min-height: 64px;
+        padding: 10px 6px 12px;
+      }
+
+      .polaroid-source {
+        font-size: 14px;
+      }
+
       .table-wrap { -webkit-overflow-scrolling: touch; }
 
       .page-bottom { margin-top: 72px; padding-bottom: 36px; }
@@ -335,12 +410,17 @@
   <main class="wall">
 
     <header class="note cover" style="--tilt: -0.7deg; --tilt-wide: -0.9deg; --drift: 0px; --gap-wide: 52px; --tape-tilt: -3deg">
-      <span class="tab" style="--tab-tilt: -3.5deg">review / day one</span>
+      <span class="tab" style="--tab-tilt: -3.5deg">review / first week</span>
       <p class="eyebrow"><a href="../index.html">writing</a> / gear, my weikav experience</p>
       <h1>Weikav Lucky65 V3</h1>
-      <p class="subtitle">last updated: November 14 2026</p>
+      <p class="subtitle">last updated: December 5 2026</p>
     </header>
 
+      <figure class="cover-photo polaroid" style="--photo-tilt: 0.7deg">
+        <img class="review-image" src="../../assets/photos/IMG_4718.webp" alt="Weikav Lucky65 V3 — custom mechanical keyboard">
+        <figcaption><span class="polaroid-title">weikav lucky, nov 15</span></figcaption>
+      </figure>
+      
     <h2 class="chapter">Overview</h2>
 
     <section class="note" style="--tilt: 0.5deg; --tilt-wide: 1.2deg; --drift: -58px; --gap-wide: 50px; --tape-tilt: 2.4deg">
@@ -518,9 +598,12 @@
 
       <p>Of course, I could talk a lot more about design, since I mostly looked at design choices in the first place. A big role was played by <a href="https://www.youtube.com/@danil_hi_seted">Danil HS</a>'s Baionlenja Gehirn review video <a href="https://www.youtube.com/watch?v=di8-9ssPdqQ">https://www.youtube.com/watch?v=di8-9ssPdqQ</a>, which I stumbled across completely by chance in my YouTube recommendations. In the video the author talked about the Baionlenja Gehirn, and I was incredibly taken with it: all that mystery and, precisely, the sense of things left unsaid, with its own lore — that’s something especially beautiful. The enigmatic image of Gehirn the Living Fossil, wedged beneath a keyboard, looks simply unbeatable — especially compared to what we get with the Weikav Lucky, where the clover looks really cheap.</p>
 
-      <figure>
+      <figure class="polaroid" style="--photo-tilt: -0.9deg">
         <img class="review-image" src="../../assets/images/gehirn60-by-baionlenja.webp" alt="Baionlenja Gehirn 60 — custom mechanical keyboard">
-        <figcaption>source: <a href="https://www.reddit.com/r/MechanicalKeyboards/comments/1qerq29/gehirn60_by_baionlenja_improved_by_bowl_launched/">reddit.com/r/MechanicalKeyboards/,<br>u/Certain_Muscle_7700 </a></figcaption>
+        <figcaption>
+          <span class="polaroid-title">gehirn 60</span>
+          <span class="polaroid-source">source: <a href="https://www.reddit.com/r/MechanicalKeyboards/comments/1qerq29/gehirn60_by_baionlenja_improved_by_bowl_launched/">reddit.com/r/MechanicalKeyboards/, u/Certain_Muscle_7700</a></span>
+        </figcaption>
       </figure>
 
       <p>But of course, even though I have the money to buy a Gehirn, I decided to settle for what I picked — and besides, the price difference between them is nearly 7x, so any comparison doesn’t mean much. That said, I still think the design is very good, especially for the money: I bought a fully working, pre-built custom keyboard with an aluminum case for €60 — that’s already worth a lot. As for the Gehirn, let it remain my design reference for something I’d like to get in the future. Who knows — maybe I’ll go through more than one keyboard in the next five years.</p>
@@ -531,6 +614,40 @@
       <h3>Day One Wrap-Up</h3>
 
       <p>As I said, on the first day I couldn’t really say much about the keyboard. The experience was short, but I’ll be expanding this article over time with new details and my own opinions.</p>
+    </section>
+
+    <h2 class="chapter">Days Two to Four — November 15–18, 2026</h2>
+
+    <section class="note" style="--tilt: -0.6deg; --tab-tilt: -2.2deg; --tilt-wide: -1.2deg; --drift: 58px; --gap-wide: 44px; --tape-tilt: -3deg">
+      <span class="tab">10 / the defect</span>
+      <h3>The second day was a revealing one</h3>
+
+      <p>The second day turned out to be revealing, and not in a good way: the board has a defect, and it’s hard not to be upset about that. Nothing foreshadowed trouble. I spent several hours with it that day without doing anything special, and only in the evening did I notice a strange indicator glowing under the <code>/</code> key. I’d spent a lot of time researching this keyboard before buying it, but found nothing like this anywhere, so I came to the conclusion that it’s simply a defect of the board. And it was. The LED is on in every connection mode and in any state.</p>
+
+      <figure class="polaroid" style="--photo-tilt: 1.1deg">
+        <img class="review-image" src="../../assets/photos/IMG_4725_weikav_redlight.webp" alt="Red LED glowing under the / key on the Weikav Lucky65 V3" loading="lazy">
+        <figcaption><span class="polaroid-title">the defect</span></figcaption>
+      </figure>
+
+      <aside class="sticker sticker--pink">a stuck LED under <code>/</code></aside>
+    </section>
+
+    <section class="note" style="--tilt: 0.4deg; --tilt-wide: 1.1deg; --drift: -52px; --gap-wide: 50px; --tape-tilt: 2.6deg">
+      <span class="tab tab--right">11 / the decision</span>
+      <h3>Keep it or send it back</h3>
+
+      <p>I got in touch with the seller, and we agreed on a return with compensation, or a partial refund, which cheered me up at least a little. Still, my first instinct was to keep the keyboard, because there simply aren’t any real alternatives for similar money, and I’d have spent ages monitoring listings. So the next day I made up my mind: I kept it and took the partial refund. The seller returned more than half of what I paid, which means I effectively got the keyboard for about €28.</p>
+
+      <p>What does worry me a little is that a board with one defective LED could, in theory, have another LED die at any moment, or something worse. The chance isn’t huge, but it exists.</p>
+
+      <aside class="sticker sticker--green">kept it — effectively €28</aside>
+    </section>
+
+    <section class="note" style="--tilt: -0.35deg; --tilt-wide: -0.9deg; --drift: 34px; --gap-wide: 48px; --tape-tilt: -1.6deg">
+      <span class="tab">12 / the tape</span>
+      <h3>Black electrical tape</h3>
+
+      <p>A couple of days later I covered the LED with black electrical tape, two layers. The result isn’t perfect, but it hides the problem well enough, so I think I’ll keep using the keyboard like this. We’ll see how it holds up over time.</p>
 
       <aside class="sticker sticker--orange">to be continued…</aside>
     </section>
